@@ -1,0 +1,104 @@
+{
+  "data": [
+    {
+      "nucleo_ceg": "028443",
+      "uf": "RN",
+      "fase": "Operação",
+      "geracao_qualificada": false,
+      "regime_participacao": "100% para NEW ENERGY OPTIONS GERACAO DE ENERGIA S.A (PIE)",
+      "sub_bacia": null,
+      "municipios": [],
+      "avisos": [],
+      "ceg": "EOL.CV.RN.028443-2.1",
+      "nome": "Alegria II",
+      "tipo_geracao": "EOL",
+      "origem_combustivel": "Eólica",
+      "fonte_combustivel": "Cinética do vento",
+      "nome_fonte_combustivel": "Cinética do vento",
+      "tipo_outorga": "Autorização",
+      "data_entrada_operacao": "2011-12-30",
+      "vigencia": {
+        "inicio": "2001-12-27",
+        "fim": "2031-12-27"
+      },
+      "potencia_kw": {
+        "outorgada": 100650.0,
+        "fiscalizada": 100650.0,
+        "garantia_fisica": 29130.0
+      },
+      "localizacao": {
+        "latitude": -5.12430556,
+        "longitude": -36.38330556
+      },
+      "municipios_raw": "Guamaré - RN"
+    },
+    {
+      "nucleo_ceg": "028787",
+      "uf": "RN",
+      "fase": "Operação",
+      "geracao_qualificada": false,
+      "regime_participacao": "100% para PETRÓLEO BRASILEIRO S.A. PETROBRAS (REG)",
+      "sub_bacia": null,
+      "municipios": [],
+      "avisos": [
+        "data_entrada_operacao_invalida"
+      ],
+      "ceg": "EOL.CV.RN.028787-3.1",
+      "nome": "Macau",
+      "tipo_geracao": "EOL",
+      "origem_combustivel": "Eólica",
+      "fonte_combustivel": "Cinética do vento",
+      "nome_fonte_combustivel": "Cinética do vento",
+      "tipo_outorga": "Registro",
+      "data_entrada_operacao": null,
+      "vigencia": {
+        "inicio": null,
+        "fim": null
+      },
+      "potencia_kw": {
+        "outorgada": 1800.0,
+        "fiscalizada": 1800.0,
+        "garantia_fisica": 0.0
+      },
+      "localizacao": {
+        "latitude": -5.08831181,
+        "longitude": -36.55776204
+      },
+      "municipios_raw": "Macau - RN"
+    },
+    {
+      "nucleo_ceg": "028225",
+      "uf": "RN",
+      "fase": "Operação",
+      "geracao_qualificada": true,
+      "regime_participacao": "100% para PETRÓLEO BRASILEIRO S.A. PETROBRAS (PIE)",
+      "sub_bacia": null,
+      "municipios": [],
+      "avisos": [
+        "garantia_fisica_maior_que_potencia_outorgada"
+      ],
+      "ceg": "UTE.GN.RN.028225-1.1",
+      "nome": "Vale do Açú (Antiga Jesus Soares Pereira)",
+      "tipo_geracao": "UTE",
+      "origem_combustivel": "Fóssil",
+      "fonte_combustivel": "Gás natural",
+      "nome_fonte_combustivel": "Gás Natural",
+      "tipo_outorga": "Autorização",
+      "data_entrada_operacao": "2008-09-10",
+      "vigencia": {
+        "inicio": "2001-07-10",
+        "fim": "2031-07-10"
+      },
+      "potencia_kw": {
+        "outorgada": 110000.0,
+        "fiscalizada": 110000.0,
+        "garantia_fisica": 181300.0
+      },
+      "localizacao": {
+        "latitude": -5.3825,
+        "longitude": -36.81861111
+      },
+      "municipios_raw": "Alto do Rodrigues - RN"
+    }
+  ]
+}

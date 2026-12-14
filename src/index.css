@@ -1,0 +1,262 @@
+:root {
+  --fundo: #f8fafc;
+  --superficie: #ffffff;
+  --texto: #0f172a;
+  --texto-suave: #475569;
+  --borda: #e2e8f0;
+  --destaque: #0e7490;
+  --aviso-fundo: #fef3c7;
+  --aviso-texto: #92400e;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0b1220;
+    --superficie: #111a2e;
+    --texto: #e2e8f0;
+    --texto-suave: #94a3b8;
+    --borda: #24324d;
+    --destaque: #22d3ee;
+    --aviso-fundo: #422006;
+    --aviso-texto: #fde68a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--destaque);
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--superficie);
+  border-bottom: 1px solid var(--borda);
+}
+
+.marca {
+  font-size: 1.1rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.nav a {
+  color: var(--texto-suave);
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+
+.nav a.active {
+  color: var(--destaque);
+  border-bottom: 2px solid var(--destaque);
+}
+
+.conteudo {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.rodape {
+  padding: 1rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--borda);
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filtros label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 0.4rem 0.6rem;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contagem {
+  margin-left: auto;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+
+.mapa {
+  height: 520px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.ponto {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.nota {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.grafico {
+  height: 340px;
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+}
+
+.tabela th,
+.tabela td {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+}
+
+.tabela th button {
+  border: none;
+  background: none;
+  padding: 0;
+  font-weight: 600;
+}
+
+.tabela .num {
+  text-align: right;
+}
+
+.badge {
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  font-size: 0.75rem;
+  border-radius: 999px;
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+}
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.aviso {
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  background: var(--aviso-fundo);
+  color: var(--aviso-texto);
+}
+
+.aviso ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.detalhes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+}
+
+.detalhes dt {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.detalhes dd {
+  margin: 0;
+}
+
+.estado {
+  padding: 1rem;
+  color: var(--texto-suave);
+}
+
+.estado-erro {
+  color: var(--aviso-texto);
+  background: var(--aviso-fundo);
+  border-radius: 8px;
+}

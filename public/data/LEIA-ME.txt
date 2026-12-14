@@ -1,0 +1,2 @@
+Dados de AMOSTRA (3 usinas) para o modo "static" funcionar logo após clonar o projeto.
+Para gerar o snapshot real a partir da sua API:  API_URL=http://localhost:8000 npm run snapshot

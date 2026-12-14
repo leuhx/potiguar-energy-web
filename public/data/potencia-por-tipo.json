@@ -1,0 +1,21 @@
+{
+  "data": [
+    {
+      "tipo_geracao": "UTE",
+      "usinas": 1,
+      "potencia_outorgada_kw": 110000.0,
+      "potencia_fiscalizada_kw": 110000.0,
+      "percentual_da_potencia_fiscalizada": 51.78
+    },
+    {
+      "tipo_geracao": "EOL",
+      "usinas": 2,
+      "potencia_outorgada_kw": 102450.0,
+      "potencia_fiscalizada_kw": 102450.0,
+      "percentual_da_potencia_fiscalizada": 48.22
+    }
+  ],
+  "meta": {
+    "fase": "Operação"
+  }
+}

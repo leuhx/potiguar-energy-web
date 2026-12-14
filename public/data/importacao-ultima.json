@@ -1,0 +1,16 @@
+{
+  "data": {
+    "id": 1,
+    "fonte": "siga",
+    "status": "concluida",
+    "data_geracao_dataset": "2026-12-06",
+    "iniciada_em": null,
+    "finalizada_em": null,
+    "totais": {
+      "lidos": 3,
+      "criados": 3,
+      "atualizados": 0,
+      "ignorados": 0
+    }
+  }
+}

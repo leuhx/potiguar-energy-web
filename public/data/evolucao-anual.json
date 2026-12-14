@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "ano": 2008,
+      "tipo_geracao": "UTE",
+      "usinas": 1,
+      "potencia_kw": 110000.0,
+      "potencia_acumulada_kw": 110000.0
+    },
+    {
+      "ano": 2011,
+      "tipo_geracao": "EOL",
+      "usinas": 1,
+      "potencia_kw": 100650.0,
+      "potencia_acumulada_kw": 100650.0
+    }
+  ],
+  "meta": {
+    "fase": "Operação",
+    "criterio": "potencia_fiscalizada_kw somada por ano de entrada em operação",
+    "usinas_sem_data_de_entrada": 1,
+    "observacao": "Considera apenas as usinas que ainda constam no cadastro atual do SIGA."
+  }
+}
