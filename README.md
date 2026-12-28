@@ -44,6 +44,11 @@ The sample data in `public/data` has only 3 plants; replace it with a real snaps
 
 For GitHub Pages, build with `VITE_BASE=/potiguar-energy-web/`.
 
+## Theme colors
+
+The project palette and all light/dark shadcn tokens are centralized in [`src/styles/theme.css`](src/styles/theme.css).
+Edit that file to change the global colors without updating individual components.
+
 ## Scripts
 
 | Command | Description |

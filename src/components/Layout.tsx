@@ -24,7 +24,9 @@ export function Layout() {
               to={l.para}
               end={l.fim}
               className={({ isActive }) =>
-                `pb-0.5 no-underline ${isActive ? 'border-b-2 border-destaque text-destaque' : 'text-texto-suave'}`
+                `pb-0.5 no-underline ${
+                  isActive ? 'border-b-2 border-destaque text-destaque' : 'text-texto-suave'
+                }`
               }
             >
               {l.texto}

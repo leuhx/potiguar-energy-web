@@ -1,0 +1,143 @@
+/* Paleta do projeto. Ajuste estes tokens para alterar toda a interface. */
+:root {
+  color-scheme: light dark;
+
+  /* Tokens antigos usados pela interface */
+  --fundo: #f3f7f5;
+  --superficie: #ffffff;
+  --texto: #12231c;
+  --texto-suave: #52665d;
+  --borda: #cbdad4;
+  --destaque: #087f5b;
+  --aviso-fundo: #fff7d6;
+  --aviso-texto: #7a4e00;
+
+  /* Tokens semânticos do shadcn/Tailwind */
+  --background: #f3f7f5;
+  --foreground: #12231c;
+  --card: #ffffff;
+  --card-foreground: #12231c;
+  --popover: #ffffff;
+  --popover-foreground: #12231c;
+  --primary: #087f5b;
+  --primary-foreground: #ffffff;
+  --secondary: #dcebe5;
+  --secondary-foreground: #0b4d37;
+  --muted: #e8f0ed;
+  --muted-foreground: #52665d;
+  --accent: #d8f3e8;
+  --accent-foreground: #07543d;
+  --destructive: #b42318;
+  --border: #cbdad4;
+  --input: #cbdad4;
+  --ring: #087f5b;
+
+  --chart-1: #087f5b;
+  --chart-2: #89a99d;
+  --chart-3: #f4a261;
+  --chart-4: #2a9d8f;
+  --chart-5: #e76f51;
+  --radius: 0.625rem;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #12231c;
+  --sidebar-primary: #087f5b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #d8f3e8;
+  --sidebar-accent-foreground: #07543d;
+  --sidebar-border: #cbdad4;
+  --sidebar-ring: #087f5b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #07130f;
+    --superficie: #0d211a;
+    --texto: #ecfdf5;
+    --texto-suave: #a7c3b6;
+    --borda: #29483d;
+    --destaque: #5eead4;
+    --aviso-fundo: #3b2602;
+    --aviso-texto: #fde68a;
+
+    --background: #07130f;
+    --foreground: #ecfdf5;
+    --card: #0d211a;
+    --card-foreground: #ecfdf5;
+    --popover: #0d211a;
+    --popover-foreground: #ecfdf5;
+    --primary: #2dd4bf;
+    --primary-foreground: #052e2b;
+    --secondary: #173d31;
+    --secondary-foreground: #c8f5e7;
+    --muted: #142e26;
+    --muted-foreground: #a7c3b6;
+    --accent: #164e3a;
+    --accent-foreground: #d1fae5;
+    --destructive: #fb7185;
+    --border: #29483d;
+    --input: #29483d;
+    --ring: #2dd4bf;
+
+    --chart-1: #2dd4bf;
+    --chart-2: #8fbaa9;
+    --chart-3: #fbbf24;
+    --chart-4: #5eead4;
+    --chart-5: #fb7185;
+
+    --sidebar: #0d211a;
+    --sidebar-foreground: #ecfdf5;
+    --sidebar-primary: #2dd4bf;
+    --sidebar-primary-foreground: #052e2b;
+    --sidebar-accent: #164e3a;
+    --sidebar-accent-foreground: #d1fae5;
+    --sidebar-border: #29483d;
+    --sidebar-ring: #2dd4bf;
+  }
+}
+
+/* Mantém os mesmos tokens para um tema .dark futuro. */
+.dark {
+  --fundo: #07130f;
+  --superficie: #0d211a;
+  --texto: #ecfdf5;
+  --texto-suave: #a7c3b6;
+  --borda: #29483d;
+  --destaque: #5eead4;
+  --aviso-fundo: #3b2602;
+  --aviso-texto: #fde68a;
+
+  --background: #07130f;
+  --foreground: #ecfdf5;
+  --card: #0d211a;
+  --card-foreground: #ecfdf5;
+  --popover: #0d211a;
+  --popover-foreground: #ecfdf5;
+  --primary: #2dd4bf;
+  --primary-foreground: #052e2b;
+  --secondary: #173d31;
+  --secondary-foreground: #c8f5e7;
+  --muted: #142e26;
+  --muted-foreground: #a7c3b6;
+  --accent: #164e3a;
+  --accent-foreground: #d1fae5;
+  --destructive: #fb7185;
+  --border: #29483d;
+  --input: #29483d;
+  --ring: #2dd4bf;
+
+  --chart-1: #2dd4bf;
+  --chart-2: #8fbaa9;
+  --chart-3: #fbbf24;
+  --chart-4: #5eead4;
+  --chart-5: #fb7185;
+
+  --sidebar: #0d211a;
+  --sidebar-foreground: #ecfdf5;
+  --sidebar-primary: #2dd4bf;
+  --sidebar-primary-foreground: #052e2b;
+  --sidebar-accent: #164e3a;
+  --sidebar-accent-foreground: #d1fae5;
+  --sidebar-border: #29483d;
+  --sidebar-ring: #2dd4bf;
+}

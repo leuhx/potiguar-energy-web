@@ -33,8 +33,8 @@ export default function PotenciaPage() {
               <YAxis tickFormatter={(v: number) => formatarPotencia(v)} width={80} />
               <Tooltip formatter={(v: unknown) => formatarPotencia(Number(v))} />
               <Legend />
-              <Bar dataKey="fiscalizada" name="Fiscalizada" fill="#0e7490" />
-              <Bar dataKey="outorgada" name="Outorgada" fill="#94a3b8" />
+              <Bar dataKey="fiscalizada" name="Fiscalizada" fill="var(--chart-1)" />
+              <Bar dataKey="outorgada" name="Outorgada" fill="var(--chart-2)" />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
