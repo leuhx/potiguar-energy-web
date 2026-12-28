@@ -1,6 +1,7 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { usePotenciaPorTipo } from '../api/hooks'
 import { Carregando, ErroApi } from '../components/Estado'
+import { Card, CardContent } from '../components/ui/card'
 import { corDoTipo, nomeDoTipo } from '../lib/cores'
 import { formatarNumero, formatarPotencia } from '../lib/formato'
 
@@ -23,19 +24,21 @@ export default function PotenciaPage() {
       <h1 className="mb-4 text-2xl font-semibold">Potência por tipo de geração</h1>
       <p className="text-sm text-texto-suave">Fase: {data.meta.fase}. Potências somadas em kW.</p>
 
-      <div className="my-4 h-[340px] rounded-lg border border-borda bg-superficie p-4">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={grafico}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="tipo" />
-            <YAxis tickFormatter={(v: number) => formatarPotencia(v)} width={80} />
-            <Tooltip formatter={(v: unknown) => formatarPotencia(Number(v))} />
-            <Legend />
-            <Bar dataKey="fiscalizada" name="Fiscalizada" fill="#0e7490" />
-            <Bar dataKey="outorgada" name="Outorgada" fill="#94a3b8" />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
+      <Card className="my-4">
+        <CardContent className="h-[340px] p-4">
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={grafico}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="tipo" />
+              <YAxis tickFormatter={(v: number) => formatarPotencia(v)} width={80} />
+              <Tooltip formatter={(v: unknown) => formatarPotencia(Number(v))} />
+              <Legend />
+              <Bar dataKey="fiscalizada" name="Fiscalizada" fill="#0e7490" />
+              <Bar dataKey="outorgada" name="Outorgada" fill="#94a3b8" />
+            </BarChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
 
       <div className="overflow-x-auto">
       <table className="w-full border-collapse border border-borda bg-superficie">

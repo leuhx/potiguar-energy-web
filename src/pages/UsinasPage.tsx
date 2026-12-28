@@ -3,6 +3,33 @@ import { Link } from 'react-router-dom'
 import { useMetadados, useUsinas } from '../api/hooks'
 import type { Ordenar } from '../api/types'
 import { Carregando, ErroApi } from '../components/Estado'
+import { Badge } from '../components/ui/badge'
+import { Button } from '../components/ui/button'
+import { Input } from '../components/ui/input'
+import { Label } from '../components/ui/label'
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationNext,
+  PaginationPrevious,
+} from '../components/ui/pagination'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../components/ui/select'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../components/ui/table'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../components/ui/tooltip'
 import { nomeDoTipo } from '../lib/cores'
 import { formatarData, formatarPotencia } from '../lib/formato'
 import { useDebounce } from '../lib/useDebounce'
@@ -48,47 +75,55 @@ export default function UsinasPage() {
       <h1 className="mb-4 text-2xl font-semibold">Usinas</h1>
 
       <div className="mb-4 flex flex-wrap items-end gap-4">
-        <label className="flex flex-col gap-1 text-sm text-texto-suave">
-          Buscar pelo nome
-          <input
-            className="rounded-md border border-borda bg-superficie px-2.5 py-1.5 text-texto"
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="busca-usinas">Buscar pelo nome</Label>
+          <Input
+            id="busca-usinas"
             value={filtros.q}
             onChange={(e) => alterar({ q: e.target.value })}
             placeholder="ex.: mangue seco"
           />
-        </label>
+        </div>
 
-        <label className="flex flex-col gap-1 text-sm text-texto-suave">
-          Tipo
-          <select
-            className="rounded-md border border-borda bg-superficie px-2.5 py-1.5 text-texto"
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="tipo-usinas">Tipo</Label>
+          <Select
             value={filtros.tipo}
-            onChange={(e) => alterar({ tipo: e.target.value })}
+            onValueChange={(value) => alterar({ tipo: value ?? '' })}
           >
-            <option value="">Todos</option>
-            {metadados.data?.data.tipos_geracao.map((t) => (
-              <option key={t} value={t}>
-                {t} — {nomeDoTipo(t)}
-              </option>
-            ))}
-          </select>
-        </label>
+            <SelectTrigger id="tipo-usinas">
+              <SelectValue placeholder="Todos" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="">Todos</SelectItem>
+              {metadados.data?.data.tipos_geracao.map((t) => (
+                <SelectItem key={t} value={t}>
+                  {t} — {nomeDoTipo(t)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-        <label className="flex flex-col gap-1 text-sm text-texto-suave">
-          Fase
-          <select
-            className="rounded-md border border-borda bg-superficie px-2.5 py-1.5 text-texto"
+        <div className="flex flex-col gap-1">
+          <Label htmlFor="fase-usinas">Fase</Label>
+          <Select
             value={filtros.fase}
-            onChange={(e) => alterar({ fase: e.target.value })}
+            onValueChange={(value) => alterar({ fase: value ?? '' })}
           >
-            <option value="">Todas</option>
-            {metadados.data?.data.fases.map((f) => (
-              <option key={f} value={f}>
-                {f}
-              </option>
-            ))}
-          </select>
-        </label>
+            <SelectTrigger id="fase-usinas">
+              <SelectValue placeholder="Todas" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="">Todas</SelectItem>
+              {metadados.data?.data.fases.map((f) => (
+                <SelectItem key={f} value={f}>
+                  {f}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       {usinas.isError && <ErroApi erro={usinas.error} />}
@@ -96,92 +131,115 @@ export default function UsinasPage() {
 
       {usinas.data && (
         <>
-          <div className="overflow-x-auto">
-          <table className="w-full border-collapse border border-borda bg-superficie">
-            <thead>
-              <tr>
-                <th className="border-b border-borda px-3 py-2 text-left">
-                  <button
-                    className="border-0 bg-transparent p-0 font-semibold"
+          <Table className="rounded-lg border bg-card">
+            <TableHeader>
+              <TableRow>
+                <TableHead>
+                  <Button
+                    variant="ghost"
+                    size="sm"
                     type="button"
                     onClick={() => ordenarPor('nome')}
                   >
                     Nome{seta('nome')}
-                  </button>
-                </th>
-                <th className="border-b border-borda px-3 py-2 text-left">Tipo</th>
-                <th className="border-b border-borda px-3 py-2 text-left">Fase</th>
-                <th className="border-b border-borda px-3 py-2 text-left">Município</th>
-                <th className="border-b border-borda px-3 py-2 text-right">
-                  <button
-                    className="border-0 bg-transparent p-0 font-semibold"
+                  </Button>
+                </TableHead>
+                <TableHead>Tipo</TableHead>
+                <TableHead>Fase</TableHead>
+                <TableHead>Município</TableHead>
+                <TableHead className="text-right">
+                  <Button
+                    variant="ghost"
+                    size="sm"
                     type="button"
                     onClick={() => ordenarPor('potencia_fiscalizada')}
                   >
                     Potência fiscalizada{seta('potencia_fiscalizada')}
-                  </button>
-                </th>
-                <th className="border-b border-borda px-3 py-2 text-left">
-                  <button
-                    className="border-0 bg-transparent p-0 font-semibold"
+                  </Button>
+                </TableHead>
+                <TableHead>
+                  <Button
+                    variant="ghost"
+                    size="sm"
                     type="button"
                     onClick={() => ordenarPor('entrada')}
                   >
                     Em operação desde{seta('entrada')}
-                  </button>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
+                  </Button>
+                </TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {usinas.data.data.map((u) => (
-                <tr key={u.ceg}>
-                  <td className="border-b border-borda px-3 py-2">
+                <TableRow key={u.ceg}>
+                  <TableCell>
                     <Link to={`/usinas/${encodeURIComponent(u.ceg)}`}>{u.nome}</Link>
                     {(u.avisos?.length ?? 0) > 0 && (
-                      <span
-                        className="ml-2 rounded-full bg-aviso-fundo px-1.5 text-xs text-aviso-texto"
-                        title="Há avisos de qualidade dos dados"
-                      >
-                        ⚠ dados
-                      </span>
+                      <Tooltip>
+                        <TooltipTrigger
+                          render={
+                            <Badge variant="secondary" className="ml-2 bg-aviso-fundo text-aviso-texto">
+                              ⚠ dados
+                            </Badge>
+                          }
+                        />
+                        <TooltipContent>Há avisos de qualidade dos dados</TooltipContent>
+                      </Tooltip>
                     )}
-                  </td>
-                  <td className="border-b border-borda px-3 py-2">{u.tipo_geracao}</td>
-                  <td className="border-b border-borda px-3 py-2">{u.fase ?? '—'}</td>
-                  <td className="border-b border-borda px-3 py-2">
-                    {u.municipios?.[0]?.nome ?? u.municipios_raw ?? '—'}
-                  </td>
-                  <td className="border-b border-borda px-3 py-2 text-right">
-                    {formatarPotencia(u.potencia_fiscalizada_kw)}
-                  </td>
-                  <td className="border-b border-borda px-3 py-2">{formatarData(u.data_entrada_operacao)}</td>
-                </tr>
+                  </TableCell>
+                  <TableCell>{u.tipo_geracao}</TableCell>
+                  <TableCell>{u.fase ?? '—'}</TableCell>
+                  <TableCell>{u.municipios?.[0]?.nome ?? u.municipios_raw ?? '—'}</TableCell>
+                  <TableCell className="text-right">{formatarPotencia(u.potencia_fiscalizada_kw)}</TableCell>
+                  <TableCell>{formatarData(u.data_entrada_operacao)}</TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
-          </div>
+            </TableBody>
+          </Table>
 
-          <div className="mt-4 flex items-center justify-between gap-4">
-            <button
-              className="rounded-md border border-borda bg-superficie px-2.5 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
-              type="button"
-              disabled={usinas.data.meta.current_page <= 1}
-              onClick={() => setFiltros((f) => ({ ...f, page: f.page - 1 }))}
-            >
-              ← Anterior
-            </button>
-            <span>
+          <Pagination className="mt-4 justify-between">
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  href="#"
+                  text="Anterior"
+                  aria-disabled={usinas.data.meta.current_page <= 1}
+                  className={
+                    usinas.data.meta.current_page <= 1 ? 'pointer-events-none opacity-50' : undefined
+                  }
+                  onClick={(event) => {
+                    event.preventDefault()
+                    if (usinas.data.meta.current_page > 1) {
+                      setFiltros((f) => ({ ...f, page: f.page - 1 }))
+                    }
+                  }}
+                />
+              </PaginationItem>
+            </PaginationContent>
+            <span className="text-sm text-muted-foreground">
               Página {usinas.data.meta.current_page} de {usinas.data.meta.last_page} · {usinas.data.meta.total} usinas
             </span>
-            <button
-              className="rounded-md border border-borda bg-superficie px-2.5 py-1.5 disabled:cursor-not-allowed disabled:opacity-50"
-              type="button"
-              disabled={usinas.data.meta.current_page >= usinas.data.meta.last_page}
-              onClick={() => setFiltros((f) => ({ ...f, page: f.page + 1 }))}
-            >
-              Próxima →
-            </button>
-          </div>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationNext
+                  href="#"
+                  text="Próxima"
+                  aria-disabled={usinas.data.meta.current_page >= usinas.data.meta.last_page}
+                  className={
+                    usinas.data.meta.current_page >= usinas.data.meta.last_page
+                      ? 'pointer-events-none opacity-50'
+                      : undefined
+                  }
+                  onClick={(event) => {
+                    event.preventDefault()
+                    if (usinas.data.meta.current_page < usinas.data.meta.last_page) {
+                      setFiltros((f) => ({ ...f, page: f.page + 1 }))
+                    }
+                  }}
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
         </>
       )}
     </section>

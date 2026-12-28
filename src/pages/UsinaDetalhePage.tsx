@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { useUsina } from '../api/hooks'
 import { Carregando, ErroApi } from '../components/Estado'
+import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card'
 import { nomeDoTipo } from '../lib/cores'
 import { textoDoAviso } from '../lib/avisos'
 import { formatarData, formatarPotencia } from '../lib/formato'
@@ -49,14 +50,21 @@ export default function UsinaDetalhePage() {
         </div>
       )}
 
-      <dl className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-6 gap-y-3">
-        {campos.map(([rotulo, valor]) => (
-          <div key={rotulo}>
-            <dt className="text-sm text-texto-suave">{rotulo}</dt>
-            <dd className="m-0">{valor}</dd>
-          </div>
-        ))}
-      </dl>
+      <Card>
+        <CardHeader>
+          <CardTitle>Dados da usina</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <dl className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-6 gap-y-3">
+            {campos.map(([rotulo, valor]) => (
+              <div key={rotulo}>
+                <dt className="text-sm text-muted-foreground">{rotulo}</dt>
+                <dd className="m-0">{valor}</dd>
+              </div>
+            ))}
+          </dl>
+        </CardContent>
+      </Card>
 
     </section>
   )
