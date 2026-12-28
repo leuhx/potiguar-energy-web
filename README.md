@@ -17,7 +17,7 @@ Companion to [`potiguar-energy-api`](https://github.com/leuhx/potiguar-energy-ap
 
 ## Stack
 
-Vite · React · TypeScript · TanStack Query · React Router (hash) · Leaflet (react-leaflet) · Recharts · Vitest
+Vite · React · TypeScript · Tailwind CSS · TanStack Query · React Router (hash) · Leaflet (react-leaflet) · Recharts · Vitest
 
 ## Running locally
 

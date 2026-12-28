@@ -25,12 +25,16 @@ export default function MapaPage() {
 
   return (
     <section>
-      <h1>Usinas do Rio Grande do Norte</h1>
+      <h1 className="mb-4 text-2xl font-semibold">Usinas do Rio Grande do Norte</h1>
 
-      <div className="filtros">
-        <label>
+      <div className="mb-4 flex flex-wrap items-end gap-4">
+        <label className="flex flex-col gap-1 text-sm text-texto-suave">
           Tipo
-          <select value={tipo} onChange={(e) => setTipo(e.target.value)}>
+          <select
+            className="rounded-md border border-borda bg-superficie px-2.5 py-1.5 text-texto"
+            value={tipo}
+            onChange={(e) => setTipo(e.target.value)}
+          >
             <option value="">Todos</option>
             {metadados.data?.data.tipos_geracao.map((t) => (
               <option key={t} value={t}>
@@ -40,9 +44,13 @@ export default function MapaPage() {
           </select>
         </label>
 
-        <label>
+        <label className="flex flex-col gap-1 text-sm text-texto-suave">
           Fase
-          <select value={fase} onChange={(e) => setFase(e.target.value)}>
+          <select
+            className="rounded-md border border-borda bg-superficie px-2.5 py-1.5 text-texto"
+            value={fase}
+            onChange={(e) => setFase(e.target.value)}
+          >
             <option value="">Todas</option>
             {metadados.data?.data.fases.map((f) => (
               <option key={f} value={f}>
@@ -52,13 +60,18 @@ export default function MapaPage() {
           </select>
         </label>
 
-        <span className="contagem">{mapa.data ? `${features.length} usinas no mapa` : ''}</span>
+        <span className="ml-auto text-sm text-texto-suave">{mapa.data ? `${features.length} usinas no mapa` : ''}</span>
       </div>
 
       {mapa.isError && <ErroApi erro={mapa.error} />}
       {mapa.isPending && <Carregando />}
 
-      <MapContainer center={CENTRO_RN} zoom={8} className="mapa" scrollWheelZoom>
+      <MapContainer
+        center={CENTRO_RN}
+        zoom={8}
+        className="h-[520px] rounded-lg border border-borda"
+        scrollWheelZoom
+      >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -91,14 +104,14 @@ export default function MapaPage() {
         })}
       </MapContainer>
 
-      <ul className="legenda">
+      <ul className="mt-3 flex flex-wrap gap-4 p-0">
         {tiposNoMapa.map((t) => (
           <li key={t}>
-            <span className="ponto" style={{ background: corDoTipo(t) }} /> {nomeDoTipo(t)}
+            <span className="mr-1 inline-block size-3 rounded-full" style={{ background: corDoTipo(t) }} /> {nomeDoTipo(t)}
           </li>
         ))}
       </ul>
-      <p className="nota">O tamanho do círculo é proporcional à potência da usina.</p>
+      <p className="text-sm text-texto-suave">O tamanho do círculo é proporcional à potência da usina.</p>
     </section>
   )
 }

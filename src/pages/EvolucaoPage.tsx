@@ -15,10 +15,12 @@ export default function EvolucaoPage() {
 
   return (
     <section>
-      <h1>Evolução da potência instalada</h1>
-      <p className="nota">Potência fiscalizada acumulada por ano de entrada em operação (fase: {data.meta.fase}).</p>
+      <h1 className="mb-4 text-2xl font-semibold">Evolução da potência instalada</h1>
+      <p className="text-sm text-texto-suave">
+        Potência fiscalizada acumulada por ano de entrada em operação (fase: {data.meta.fase}).
+      </p>
 
-      <div className="grafico">
+      <div className="my-4 h-[340px] rounded-lg border border-borda bg-superficie p-4">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={dados}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -33,7 +35,7 @@ export default function EvolucaoPage() {
         </ResponsiveContainer>
       </div>
 
-      <p className="nota">
+      <p className="text-sm text-texto-suave">
         {data.meta.usinas_sem_data_de_entrada} usina(s) ficam fora do gráfico por não terem data de entrada válida na fonte.{' '}
         {data.meta.observacao}
       </p>

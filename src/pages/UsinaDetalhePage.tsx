@@ -34,14 +34,14 @@ export default function UsinaDetalhePage() {
   return (
     <section>
       <p>
-        <Link to="/usinas">← Voltar para a lista</Link>
+        <Link className="text-destaque" to="/usinas">← Voltar para a lista</Link>
       </p>
-      <h1>{u.nome}</h1>
+      <h1 className="mb-4 text-2xl font-semibold">{u.nome}</h1>
 
       {(u.avisos?.length ?? 0) > 0 && (
-        <div className="aviso">
+        <div className="mb-4 rounded-lg bg-aviso-fundo px-4 py-3 text-aviso-texto">
           <strong>Avisos de qualidade dos dados</strong>
-          <ul>
+          <ul className="mt-2 pl-5">
             {u.avisos?.map((a) => (
               <li key={a}>{textoDoAviso(a)}</li>
             ))}
@@ -49,11 +49,11 @@ export default function UsinaDetalhePage() {
         </div>
       )}
 
-      <dl className="detalhes">
+      <dl className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-x-6 gap-y-3">
         {campos.map(([rotulo, valor]) => (
           <div key={rotulo}>
-            <dt>{rotulo}</dt>
-            <dd>{valor}</dd>
+            <dt className="text-sm text-texto-suave">{rotulo}</dt>
+            <dd className="m-0">{valor}</dd>
           </div>
         ))}
       </dl>

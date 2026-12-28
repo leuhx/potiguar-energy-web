@@ -9,7 +9,7 @@ import UsinasPage from './pages/UsinasPage'
 function NaoEncontrada() {
   return (
     <section>
-      <h1>Página não encontrada</h1>
+      <h1 className="mb-4 text-2xl font-semibold">Página não encontrada</h1>
       <p>
         <Link to="/">Voltar para o mapa</Link>
       </p>

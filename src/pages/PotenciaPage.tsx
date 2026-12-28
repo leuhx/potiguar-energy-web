@@ -20,10 +20,10 @@ export default function PotenciaPage() {
 
   return (
     <section>
-      <h1>Potência por tipo de geração</h1>
-      <p className="nota">Fase: {data.meta.fase}. Potências somadas em kW.</p>
+      <h1 className="mb-4 text-2xl font-semibold">Potência por tipo de geração</h1>
+      <p className="text-sm text-texto-suave">Fase: {data.meta.fase}. Potências somadas em kW.</p>
 
-      <div className="grafico">
+      <div className="my-4 h-[340px] rounded-lg border border-borda bg-superficie p-4">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={grafico}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -37,32 +37,38 @@ export default function PotenciaPage() {
         </ResponsiveContainer>
       </div>
 
-      <table className="tabela">
+      <div className="overflow-x-auto">
+      <table className="w-full border-collapse border border-borda bg-superficie">
         <thead>
           <tr>
-            <th>Tipo</th>
-            <th className="num">Usinas</th>
-            <th className="num">Outorgada</th>
-            <th className="num">Fiscalizada</th>
-            <th className="num">% da potência fiscalizada</th>
+            <th className="border-b border-borda px-3 py-2 text-left">Tipo</th>
+            <th className="border-b border-borda px-3 py-2 text-right">Usinas</th>
+            <th className="border-b border-borda px-3 py-2 text-right">Outorgada</th>
+            <th className="border-b border-borda px-3 py-2 text-right">Fiscalizada</th>
+            <th className="border-b border-borda px-3 py-2 text-right">% da potência fiscalizada</th>
           </tr>
         </thead>
         <tbody>
           {linhas.map((l) => (
             <tr key={l.tipo_geracao}>
-              <td>
-                <span className="ponto" style={{ background: corDoTipo(l.tipo_geracao) }} /> {nomeDoTipo(l.tipo_geracao)}
+              <td className="border-b border-borda px-3 py-2">
+                <span
+                  className="mr-1 inline-block size-3 rounded-full"
+                  style={{ background: corDoTipo(l.tipo_geracao) }}
+                />{' '}
+                {nomeDoTipo(l.tipo_geracao)}
               </td>
-              <td className="num">{formatarNumero(l.usinas)}</td>
-              <td className="num">{formatarPotencia(l.potencia_outorgada_kw)}</td>
-              <td className="num">{formatarPotencia(l.potencia_fiscalizada_kw)}</td>
-              <td className="num">
+              <td className="border-b border-borda px-3 py-2 text-right">{formatarNumero(l.usinas)}</td>
+              <td className="border-b border-borda px-3 py-2 text-right">{formatarPotencia(l.potencia_outorgada_kw)}</td>
+              <td className="border-b border-borda px-3 py-2 text-right">{formatarPotencia(l.potencia_fiscalizada_kw)}</td>
+              <td className="border-b border-borda px-3 py-2 text-right">
                 {l.percentual_da_potencia_fiscalizada === null ? '—' : `${formatarNumero(l.percentual_da_potencia_fiscalizada)}%`}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   )
 }
