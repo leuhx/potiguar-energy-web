@@ -1,6 +1,7 @@
 {
   "data": [
     {
+      "id": 1,
       "nucleo_ceg": "028443",
       "uf": "RN",
       "fase": "Operação",
@@ -17,22 +18,19 @@
       "nome_fonte_combustivel": "Cinética do vento",
       "tipo_outorga": "Autorização",
       "data_entrada_operacao": "2011-12-30",
-      "vigencia": {
-        "inicio": "2001-12-27",
-        "fim": "2031-12-27"
-      },
-      "potencia_kw": {
-        "outorgada": 100650.0,
-        "fiscalizada": 100650.0,
-        "garantia_fisica": 29130.0
-      },
-      "localizacao": {
-        "latitude": -5.12430556,
-        "longitude": -36.38330556
-      },
-      "municipios_raw": "Guamaré - RN"
+      "vigencia_inicio": "2001-12-27",
+      "vigencia_fim": "2031-12-27",
+      "potencia_outorgada_kw": 100650.0,
+      "potencia_fiscalizada_kw": 100650.0,
+      "garantia_fisica_kw": 29130.0,
+      "latitude": -5.12430556,
+      "longitude": -36.38330556,
+      "municipios_raw": "Guamaré - RN",
+      "created_at": null,
+      "updated_at": null
     },
     {
+      "id": 2,
       "nucleo_ceg": "028787",
       "uf": "RN",
       "fase": "Operação",
@@ -51,22 +49,19 @@
       "nome_fonte_combustivel": "Cinética do vento",
       "tipo_outorga": "Registro",
       "data_entrada_operacao": null,
-      "vigencia": {
-        "inicio": null,
-        "fim": null
-      },
-      "potencia_kw": {
-        "outorgada": 1800.0,
-        "fiscalizada": 1800.0,
-        "garantia_fisica": 0.0
-      },
-      "localizacao": {
-        "latitude": -5.08831181,
-        "longitude": -36.55776204
-      },
-      "municipios_raw": "Macau - RN"
+      "vigencia_inicio": null,
+      "vigencia_fim": null,
+      "potencia_outorgada_kw": 1800.0,
+      "potencia_fiscalizada_kw": 1800.0,
+      "garantia_fisica_kw": 0.0,
+      "latitude": -5.08831181,
+      "longitude": -36.55776204,
+      "municipios_raw": "Macau - RN",
+      "created_at": null,
+      "updated_at": null
     },
     {
+      "id": 3,
       "nucleo_ceg": "028225",
       "uf": "RN",
       "fase": "Operação",
@@ -85,20 +80,16 @@
       "nome_fonte_combustivel": "Gás Natural",
       "tipo_outorga": "Autorização",
       "data_entrada_operacao": "2008-09-10",
-      "vigencia": {
-        "inicio": "2001-07-10",
-        "fim": "2031-07-10"
-      },
-      "potencia_kw": {
-        "outorgada": 110000.0,
-        "fiscalizada": 110000.0,
-        "garantia_fisica": 181300.0
-      },
-      "localizacao": {
-        "latitude": -5.3825,
-        "longitude": -36.81861111
-      },
-      "municipios_raw": "Alto do Rodrigues - RN"
+      "vigencia_inicio": "2001-07-10",
+      "vigencia_fim": "2031-07-10",
+      "potencia_outorgada_kw": 110000.0,
+      "potencia_fiscalizada_kw": 110000.0,
+      "garantia_fisica_kw": 181300.0,
+      "latitude": -5.3825,
+      "longitude": -36.81861111,
+      "municipios_raw": "Alto do Rodrigues - RN",
+      "created_at": null,
+      "updated_at": null
     }
   ]
 }

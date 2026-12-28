@@ -24,10 +24,10 @@ export default function UsinaDetalhePage() {
     ['Fonte', u.nome_fonte_combustivel ?? u.fonte_combustivel ?? '—'],
     ['Tipo de outorga', u.tipo_outorga ?? '—'],
     ['Em operação desde', formatarData(u.data_entrada_operacao)],
-    ['Vigência', `${formatarData(u.vigencia.inicio)} a ${formatarData(u.vigencia.fim)}`],
-    ['Potência outorgada', formatarPotencia(u.potencia_kw.outorgada)],
-    ['Potência fiscalizada', formatarPotencia(u.potencia_kw.fiscalizada)],
-    ['Garantia física', formatarPotencia(u.potencia_kw.garantia_fisica)],
+    ['Vigência', `${formatarData(u.vigencia_inicio)} a ${formatarData(u.vigencia_fim)}`],
+    ['Potência outorgada', formatarPotencia(u.potencia_outorgada_kw)],
+    ['Potência fiscalizada', formatarPotencia(u.potencia_fiscalizada_kw)],
+    ['Garantia física', formatarPotencia(u.garantia_fisica_kw)],
     ['Participação', u.regime_participacao ?? '—'],
   ]
 
@@ -38,11 +38,11 @@ export default function UsinaDetalhePage() {
       </p>
       <h1>{u.nome}</h1>
 
-      {u.avisos.length > 0 && (
+      {(u.avisos?.length ?? 0) > 0 && (
         <div className="aviso">
           <strong>Avisos de qualidade dos dados</strong>
           <ul>
-            {u.avisos.map((a) => (
+            {u.avisos?.map((a) => (
               <li key={a}>{textoDoAviso(a)}</li>
             ))}
           </ul>
@@ -58,31 +58,6 @@ export default function UsinaDetalhePage() {
         ))}
       </dl>
 
-      {u.historico && u.historico.length > 0 && (
-        <>
-          <h2>Histórico entre importações</h2>
-          <table className="tabela">
-            <thead>
-              <tr>
-                <th>Dataset de</th>
-                <th>Fase</th>
-                <th className="num">Outorgada</th>
-                <th className="num">Fiscalizada</th>
-              </tr>
-            </thead>
-            <tbody>
-              {u.historico.map((h) => (
-                <tr key={`${h.data_geracao_dataset}-${h.fase}`}>
-                  <td>{formatarData(h.data_geracao_dataset)}</td>
-                  <td>{h.fase ?? '—'}</td>
-                  <td className="num">{formatarPotencia(h.potencia_kw.outorgada)}</td>
-                  <td className="num">{formatarPotencia(h.potencia_kw.fiscalizada)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
-      )}
     </section>
   )
 }

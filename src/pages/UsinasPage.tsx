@@ -111,7 +111,7 @@ export default function UsinasPage() {
                 <tr key={u.ceg}>
                   <td>
                     <Link to={`/usinas/${encodeURIComponent(u.ceg)}`}>{u.nome}</Link>
-                    {u.avisos.length > 0 && (
+                    {(u.avisos?.length ?? 0) > 0 && (
                       <span className="badge" title="Há avisos de qualidade dos dados">
                         ⚠ dados
                       </span>
@@ -120,7 +120,7 @@ export default function UsinasPage() {
                   <td>{u.tipo_geracao}</td>
                   <td>{u.fase ?? '—'}</td>
                   <td>{u.municipios?.[0]?.nome ?? u.municipios_raw ?? '—'}</td>
-                  <td className="num">{formatarPotencia(u.potencia_kw.fiscalizada)}</td>
+                  <td className="num">{formatarPotencia(u.potencia_fiscalizada_kw)}</td>
                   <td>{formatarData(u.data_entrada_operacao)}</td>
                 </tr>
               ))}

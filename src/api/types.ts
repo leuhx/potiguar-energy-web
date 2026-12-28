@@ -6,20 +6,8 @@ export interface Municipio {
   uf: string
 }
 
-export interface PotenciaKw {
-  outorgada: number | null
-  fiscalizada: number | null
-  garantia_fisica: number | null
-}
-
-export interface Snapshot {
-  data_geracao_dataset: string | null
-  fase: string | null
-  data_entrada_operacao: string | null
-  potencia_kw: PotenciaKw
-}
-
 export interface Usina {
+  id: number
   ceg: string
   nucleo_ceg: string | null
   nome: string
@@ -34,13 +22,18 @@ export interface Usina {
   regime_participacao: string | null
   sub_bacia: string | null
   data_entrada_operacao: string | null
-  vigencia: { inicio: string | null; fim: string | null }
-  potencia_kw: PotenciaKw
-  localizacao: { latitude: number | null; longitude: number | null }
+  vigencia_inicio: string | null
+  vigencia_fim: string | null
+  potencia_outorgada_kw: number | null
+  potencia_fiscalizada_kw: number | null
+  garantia_fisica_kw: number | null
+  latitude: number | null
+  longitude: number | null
   municipios?: Municipio[]
   municipios_raw: string | null
-  avisos: string[]
-  historico?: Snapshot[]
+  avisos: string[] | null
+  created_at: string | null
+  updated_at: string | null
 }
 
 export interface Paginado<T> {
@@ -106,6 +99,19 @@ export interface UsinaFeature {
 export interface UsinaFeatureCollection {
   type: 'FeatureCollection'
   features: UsinaFeature[]
+}
+
+export interface UsinaMapa {
+  ceg: string
+  nome: string
+  uf: string
+  tipo_geracao: string
+  fase: string | null
+  potencia_outorgada_kw: number | null
+  potencia_fiscalizada_kw: number | null
+  garantia_fisica_kw: number | null
+  latitude: number
+  longitude: number
 }
 
 export type Ordenar = 'nome' | 'potencia_outorgada' | 'potencia_fiscalizada' | 'entrada'

@@ -4,6 +4,7 @@ import type { Usina } from './types'
 
 function usina(p: Partial<Usina> & Pick<Usina, 'ceg' | 'nome' | 'tipo_geracao'>): Usina {
   return {
+    id: 1,
     nucleo_ceg: null,
     uf: 'RN',
     fase: 'Operação',
@@ -15,19 +16,25 @@ function usina(p: Partial<Usina> & Pick<Usina, 'ceg' | 'nome' | 'tipo_geracao'>)
     regime_participacao: null,
     sub_bacia: null,
     data_entrada_operacao: null,
-    vigencia: { inicio: null, fim: null },
-    potencia_kw: { outorgada: null, fiscalizada: null, garantia_fisica: null },
-    localizacao: { latitude: null, longitude: null },
+    vigencia_inicio: null,
+    vigencia_fim: null,
+    potencia_outorgada_kw: null,
+    potencia_fiscalizada_kw: null,
+    garantia_fisica_kw: null,
+    latitude: null,
+    longitude: null,
     municipios_raw: null,
     avisos: [],
+    created_at: null,
+    updated_at: null,
     ...p,
   }
 }
 
 const AMOSTRA: Usina[] = [
-  usina({ ceg: 'A', nome: 'Alegria II', tipo_geracao: 'EOL', potencia_kw: { outorgada: 100650, fiscalizada: 100650, garantia_fisica: null } }),
-  usina({ ceg: 'B', nome: 'Macau', tipo_geracao: 'EOL', potencia_kw: { outorgada: 1800, fiscalizada: 1800, garantia_fisica: null } }),
-  usina({ ceg: 'C', nome: 'Vale do Açú', tipo_geracao: 'UTE', potencia_kw: { outorgada: 110000, fiscalizada: null, garantia_fisica: null } }),
+  usina({ ceg: 'A', nome: 'Alegria II', tipo_geracao: 'EOL', potencia_outorgada_kw: 100650, potencia_fiscalizada_kw: 100650 }),
+  usina({ ceg: 'B', nome: 'Macau', tipo_geracao: 'EOL', potencia_outorgada_kw: 1800, potencia_fiscalizada_kw: 1800 }),
+  usina({ ceg: 'C', nome: 'Vale do Açú', tipo_geracao: 'UTE', potencia_outorgada_kw: 110000, potencia_fiscalizada_kw: null }),
   usina({ ceg: 'D', nome: 'Futura', tipo_geracao: 'UFV', fase: 'Construção' }),
 ]
 
@@ -58,7 +65,8 @@ describe('paraGeojson', () => {
       ceg: 'E',
       nome: 'Com ponto',
       tipo_geracao: 'EOL',
-      localizacao: { latitude: -5.1, longitude: -36.3 },
+      latitude: -5.1,
+      longitude: -36.3,
     })
 
     const geo = paraGeojson([...AMOSTRA, comCoordenada])

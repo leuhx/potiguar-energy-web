@@ -8,6 +8,7 @@ import type {
   PotenciaPorTipo,
   Usina,
   UsinaFeatureCollection,
+  UsinaMapa,
   UsinaParams,
 } from './types'
 
@@ -75,12 +76,32 @@ export const api = {
       if (!usina) throw new ApiError(404, 'Registro não encontrado.')
       return { data: usina }
     }
-    return viaApi<{ data: Usina }>(`/usinas/${encodeURIComponent(ceg)}`, { historico: 1 })
+    return viaApi<{ data: Usina }>(`/usinas/${encodeURIComponent(ceg)}`)
   },
 
   async geojson(params: Pick<UsinaParams, 'tipo' | 'fase'>): Promise<UsinaFeatureCollection> {
     if (MODO === 'static') return paraGeojson(filtrarLocal(await todasAsUsinas(), params))
-    return viaApi<UsinaFeatureCollection>('/usinas.geojson', params)
+    const resposta = await viaApi<{ data: UsinaMapa[] }>('/indicadores/mapa', {
+      tipo_geracao: params.tipo,
+      fase: params.fase,
+    })
+
+    return {
+      type: 'FeatureCollection',
+      features: resposta.data.map((u) => ({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [u.longitude, u.latitude] },
+        properties: {
+          ceg: u.ceg,
+          nome: u.nome,
+          tipo_geracao: u.tipo_geracao,
+          fase: u.fase,
+          data_entrada_operacao: null,
+          potencia_outorgada_kw: u.potencia_outorgada_kw,
+          potencia_fiscalizada_kw: u.potencia_fiscalizada_kw,
+        },
+      })),
+    }
   },
 
   // No modo static as estatísticas vêm prontas do snapshot (sempre para a fase "Operação").

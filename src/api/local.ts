@@ -17,9 +17,9 @@ export function filtrarLocal(usinas: Usina[], p: UsinaParams): Usina[] {
 function valorOrdenacao(u: Usina, ordenar: Ordenar): string | number | null {
   switch (ordenar) {
     case 'potencia_outorgada':
-      return u.potencia_kw.outorgada
+      return u.potencia_outorgada_kw
     case 'potencia_fiscalizada':
-      return u.potencia_kw.fiscalizada
+      return u.potencia_fiscalizada_kw
     case 'entrada':
       return u.data_entrada_operacao
     default:
@@ -67,7 +67,7 @@ export function paraGeojson(usinas: Usina[]): UsinaFeatureCollection {
   return {
     type: 'FeatureCollection',
     features: usinas.flatMap((u): UsinaFeature[] => {
-      const { latitude, longitude } = u.localizacao
+      const { latitude, longitude } = u
       if (latitude === null || longitude === null) return []
 
       return [
@@ -80,8 +80,8 @@ export function paraGeojson(usinas: Usina[]): UsinaFeatureCollection {
             tipo_geracao: u.tipo_geracao,
             fase: u.fase,
             data_entrada_operacao: u.data_entrada_operacao,
-            potencia_outorgada_kw: u.potencia_kw.outorgada,
-            potencia_fiscalizada_kw: u.potencia_kw.fiscalizada,
+            potencia_outorgada_kw: u.potencia_outorgada_kw,
+            potencia_fiscalizada_kw: u.potencia_fiscalizada_kw,
           },
         },
       ]
